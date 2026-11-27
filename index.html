@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIDE WITH ROFIX — Luxury Car Rental au Maroc</title>
+<meta name="description" content="Ride with Rofix : location de voitures de luxe, large choix de véhicules, livraison partout au Maroc, confort et meilleurs prix. Réservation sur WhatsApp.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe9e1;--bg2:#e4dbcf;--card:#f8f4ee;--ink:#1d1b19;--mut:#6d655c;--stone:#8a6f55;--line:#d5c9ba;--dark:#201e1c;--wa:#25D366;color-scheme:light;--side:250px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:16px/1.65 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3,.disp{font-family:Syne,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:0 0 .6rem}
+a{color:inherit}:focus-visible{outline:3px solid var(--stone);outline-offset:3px}
+.eyebrow{font:700 .78rem 'DM Sans';letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin:0 0 .8rem}
+/* sidebar */
+.side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side);background:var(--dark);color:#e9e1d6;display:flex;flex-direction:column;gap:1.5rem;padding:1.5rem 1.2rem;z-index:20}
+.side .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.side img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #8a6f55}
+.side .logo b{font:800 1rem/1.1 Syne,sans-serif;letter-spacing:.02em}
+.side nav{display:grid;gap:.2rem}
+.side nav a{text-decoration:none;padding:.55rem .8rem;border-radius:10px;color:#b9ad9e;font-weight:500;transition:.2s}
+.side nav a:hover{background:#2c2926;color:#fff}
+.lang{display:flex;gap:.3rem;margin-top:auto}
+.lang button{flex:1;border:1px solid #3a3632;background:none;color:#b9ad9e;padding:.4rem;border-radius:8px;font:700 .78rem 'DM Sans';cursor:pointer}
+.lang button[aria-pressed=true]{background:#e9e1d6;color:#201e1c;border-color:#e9e1d6}
+.side .wa{display:block;text-align:center;background:var(--wa);color:#06210F;border-radius:12px;padding:.8rem;font-weight:700;text-decoration:none}
+main{margin-inline-start:var(--side)}
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;align-content:center;padding:4rem clamp(1.2rem,5vw,4rem) 2rem;background:linear-gradient(180deg,#b3a392,#8d7b6a)}
+.sky{position:absolute;inset:-20%;background:radial-gradient(40% 30% at 20% 30%,rgba(255,236,214,.55),transparent 70%),radial-gradient(35% 25% at 70% 20%,rgba(255,226,196,.45),transparent 70%),radial-gradient(45% 30% at 55% 70%,rgba(255,240,226,.35),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+.hero>*{position:relative}
+.wm{margin:0;font-size:clamp(3.4rem,12vw,9.5rem);line-height:.86;text-transform:uppercase}
+.wm span{display:block;background:linear-gradient(100deg,#8e7f6e 0%,#f2e8d9 42%,#8e7f6e 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 3px 0 #54483d) drop-shadow(5px 7px 0 #3d342c);animation:drop 1s cubic-bezier(.2,.9,.2,1) both,shine 7s 1s linear infinite}
+.wm .with{font-size:.28em;letter-spacing:.3em;margin:.25em 0 .1em;animation-delay:.15s,1s}
+.wm .rofix{background:linear-gradient(100deg,#2a2622,#4b443c 45%,#2a2622);background-size:260% 100%;filter:drop-shadow(2px 3px 0 #c9b9a5);animation-delay:.3s,1s}
+.hero .sub{color:#f6efe5;max-width:34em;margin:1.4rem 0 1.4rem;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;position:relative;z-index:3}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.9rem 1.6rem;font:700 .95rem 'DM Sans';background:var(--dark);color:#fff;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn.light{background:#f5ede1;color:#201e1c}.btn.light:hover{background:#fff}
+.btn.wa{background:var(--wa);color:#06210F}.btn.wa:hover{background:#3fe37c}
+.btn[disabled]{opacity:.5}
+.herocar{position:absolute;inset-inline-end:-2%;bottom:6%;width:min(62%,720px);z-index:2;pointer-events:none}
+.herocar img{width:100%;display:block;mix-blend-mode:multiply;animation:glide 1.8s cubic-bezier(.15,.85,.2,1) both,bob 4s 1.8s ease-in-out infinite;-webkit-box-reflect:below -6px linear-gradient(transparent 72%,rgba(0,0,0,.22))}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;position:relative;z-index:3}
+.badges span{background:rgba(32,30,28,.78);color:#f2e8d9;border-radius:999px;padding:.35rem .9rem;font-size:.82rem}
+@keyframes drift{to{transform:translate(6%,4%) scale(1.08)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-50px) rotateX(35deg)}100%{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-260% 0}}
+@keyframes glide{0%{transform:translateX(70%) scale(.9);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+/* sections */
+.wrap{padding:clamp(3.5rem,8vw,6rem) clamp(1.2rem,5vw,4rem)}
+.sub2{color:var(--mut);max-width:36em;margin:0 0 2rem}
+.rv{opacity:0;transform:translateY(30px)}.rv.in{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+/* carousel */
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.arrows{display:flex;gap:.5rem}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.2rem;cursor:pointer}.arrows button:hover{background:var(--dark);color:#fff}
+[dir=rtl] .arrows{flex-direction:row-reverse}
+.track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .2rem 1.5rem;scrollbar-width:thin}
+.slide{flex:0 0 min(440px,84%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:1.2rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.slide img{width:100%;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s}.slide:hover img{transform:scale(1.06)}
+.slide h3{font-size:1.8rem;margin:0}
+.slide dl{margin:.4rem 0;display:grid;gap:.3rem}.slide dl div{display:flex;gap:.5rem;align-items:baseline}.slide dt{color:var(--mut)}.slide dl div::after{content:"";order:1;flex:1;border-bottom:1px dotted #b8aa98}.slide dt{order:0}.slide dd{order:2;margin:0;font-weight:700}
+.price{display:flex;align-items:baseline;gap:.4rem;margin-top:auto}.price strong{font:800 2.4rem Syne,sans-serif;color:var(--stone)}.price small{color:var(--mut)}
+/* perks */
+.perks{border-top:1px solid var(--line)}
+.perk{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:1rem;align-items:baseline;padding:1.4rem 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.perk:hover{padding-inline-start:1rem}
+.perk i{font:800 1.4rem Syne,sans-serif;color:var(--stone);font-style:normal}.perk h3{margin:0;font-size:1.35rem}.perk p{margin:0;color:var(--mut)}
+/* wizard */
+#book{background:var(--dark);color:#efe7db}
+#book h2{color:#fff}
+.wiz{max-width:720px;background:#2a2724;border-radius:28px;padding:clamp(1.2rem,4vw,2.2rem);margin-top:1.5rem}
+.steps{display:flex;gap:.5rem;list-style:none;margin:0 0 1.5rem;padding:0}
+.steps li{flex:1;border-top:3px solid #4a4540;padding-top:.5rem;font-size:.82rem;color:#948a7e}.steps li.on{border-color:#e9d7bd;color:#fff}
+.opts{display:grid;gap:.6rem}
+.opt{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:.8rem;background:#34302c;border:2px solid transparent;border-radius:16px;padding:.5rem .9rem;cursor:pointer}
+.opt:has(input:checked){border-color:#e9d7bd;background:#3b3631}
+.opt input{position:absolute;opacity:0}.opt img{width:90px;background:#fff;border-radius:10px;mix-blend-mode:normal}.opt b{color:#e9d7bd}
+label.f{display:grid;gap:.4rem;font-weight:600;font-size:.88rem;margin-bottom:1rem}
+select,input:not([type=radio]){width:100%;padding:.85rem 1rem;font:inherit;border:1px solid #4a4540;border-radius:12px;background:#201e1c;color:#fff;color-scheme:dark}
+select:focus,input:focus{border-color:#e9d7bd;outline:none}
+.two{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.sum{display:grid;gap:.4rem;background:#201e1c;border-radius:14px;padding:1rem;margin:0 0 1rem}.sum div{display:flex;justify-content:space-between}.sum dt{color:#948a7e}.sum dd{margin:0;font-weight:700}
+.tot dd{font:800 1.8rem Syne,sans-serif;color:#e9d7bd}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:.8rem}.nav .btn{flex:1}
+.err{color:#ffb4a2;margin:.6rem 0 0;font-weight:600}.small{color:#948a7e;font-size:.82rem;margin:.8rem 0 0}
+/* info */
+.cols{display:grid;gap:3rem}
+.terms{display:grid;gap:.7rem;margin:0;padding-inline-start:1.2rem;color:var(--mut)}.terms b{color:var(--ink)}.terms li::marker{color:var(--stone)}
+details{border-bottom:1px solid var(--line);padding:1rem 0}summary{font:700 1.05rem Syne,sans-serif;cursor:pointer}details[open] summary{color:var(--stone)}details p{margin:.6rem 0 0;color:var(--mut)}
+.loc{background:var(--bg2);border-radius:30px;padding:clamp(1.5rem,4vw,3rem);display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+.loc h2{margin:0}.loc p{margin:.3rem 0 0;color:var(--mut)}.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.foot{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;padding:2rem 1rem 7rem;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}.foot a:hover{color:var(--stone)}
+.fab{position:fixed;inset-inline-end:1.1rem;bottom:1.1rem;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}.fab svg{width:30px;height:30px;fill:#fff}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .disp,[dir=rtl] .price strong,[dir=rtl] summary,[dir=rtl] .tot dd,[dir=rtl] .perk i,[dir=rtl] .side .logo b{font-family:Tajawal,'Segoe UI',Tahoma,sans-serif;letter-spacing:0}
+[dir=rtl] .eyebrow,[dir=rtl] .wm .with{letter-spacing:0}
+.wm,.side .logo b{direction:ltr}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;gap:4rem}}
+@media(max-width:899px){
+  :root{--side:0px}
+  .side{position:sticky;inset-block:auto;top:0;width:100%;flex-direction:row;align-items:center;padding:.5rem .9rem;gap:.8rem}
+  .side nav,.side .wa{display:none}.side .lang{margin:0 0 0 auto}[dir=rtl] .side .lang{margin:0 auto 0 0}.side .logo b{font-size:.9rem}.side img{width:40px;height:40px}
+  .hero{min-height:auto;padding-bottom:0}.herocar{position:relative;width:110%;inset:auto;margin:1rem -5% 0}
+  .perk{grid-template-columns:44px 1fr}.perk p{grid-column:2}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}.opt{grid-template-columns:70px 1fr auto}.opt img{width:70px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="logo" href="#top"><img src="images/logo.png" alt="" onerror="this.remove()"><b>RIDE WITH<br>ROFIX</b></a>
+  <nav><a href="#fleet" data-t="nav_fleet"></a><a href="#why" data-t="nav_why"></a><a href="#book" data-t="nav_book"></a><a href="#faq" data-t="nav_faq"></a><a href="#where" data-t="nav_loc"></a></nav>
+  <div class="lang" id="lang" role="group" aria-label="Langue"></div>
+  <a class="wa" href="https://wa.me/212620157722" target="_blank" rel="noopener">WhatsApp</a>
+</aside>
+
+<main id="top">
+  <section class="hero">
+    <div class="sky" aria-hidden="true"></div>
+    <p class="eyebrow" style="color:#f2e8d9" data-t="eyebrow"></p>
+    <h1 class="wm"><span>RIDE</span><span class="with">WITH</span><span class="rofix">ROFIX</span></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="cta"><a class="btn light" href="#fleet" data-t="cta1"></a><a class="btn" href="#book" data-t="cta2"></a></div>
+    <div class="badges"><span data-t="b1"></span><span data-t="b2"></span><span data-t="b3"></span><span data-t="b4"></span></div>
+    <div class="herocar"><img src="images/tucson.png" alt="Hyundai Tucson"></div>
+  </section>
+
+  <section id="fleet" class="wrap">
+    <div class="head rv">
+      <div><p class="eyebrow" data-t="eyebrow"></p><h2 data-t="fleet_t"></h2><p class="sub2" data-t="fleet_p"></p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="←">←</button><button type="button" id="next" aria-label="→">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0"></div>
+  </section>
+
+  <section id="why" class="wrap" style="padding-top:0">
+    <h2 class="rv" data-t="why_t"></h2>
+    <div class="perks" id="perks"></div>
+  </section>
+
+  <section id="book" class="wrap">
+    <p class="eyebrow" style="color:#e9d7bd" data-t="eyebrow"></p>
+    <h2 data-t="form_t"></h2>
+    <form id="wiz" class="wiz" novalidate>
+      <ol class="steps" id="steps"></ol>
+      <div data-s="1"><div class="opts" id="opts"></div></div>
+      <div data-s="2" hidden>
+        <label class="f"><span data-t="pickup"></span><select id="loc"></select></label>
+        <div class="two">
+          <label class="f"><span data-t="from"></span><input id="from" type="date"></label>
+          <label class="f"><span data-t="to"></span><input id="to" type="date"></label>
+        </div>
+      </div>
+      <div data-s="3" hidden>
+        <label class="f"><span data-t="name"></span><input id="name" autocomplete="name"></label>
+        <label class="f"><span data-t="phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+212 6…"></label>
+        <dl class="sum" aria-live="polite"><div><dt data-t="car"></dt><dd id="sCar">—</dd></div><div><dt data-t="days"></dt><dd id="sDays">—</dd></div><div class="tot"><dt data-t="total"></dt><dd id="sTotal">—</dd></div></dl>
+      </div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div class="nav"><button type="button" class="btn light" id="back" hidden data-t="back"></button><button type="button" class="btn light" id="nextBtn" data-t="next"></button><button type="submit" class="btn wa" id="send" hidden data-t="send"></button></div>
+      <p class="small" data-t="note"></p>
+    </form>
+  </section>
+
+  <section id="faq" class="wrap cols">
+    <div class="rv"><h2 data-t="terms_t"></h2><ul class="terms" id="terms"></ul></div>
+    <div class="rv"><h2>FAQ</h2><div id="faqList"></div></div>
+  </section>
+
+  <section id="where" class="wrap" style="padding-top:0">
+    <div class="loc rv">
+      <div><h2 data-t="loc_t"></h2><p data-t="loc_p"></p></div>
+      <div class="acts"><a class="btn" id="mapBtn" target="_blank" rel="noopener" data-t="map"></a><a class="btn light" href="tel:+212620157722">+212 620 157 722</a></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 RIDE WITH ROFIX</span><span data-t="footer"></span>
+    <a href="tel:+212620157722">+212 620 157 722</a>
+    <a href="https://wa.me/212620157722" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/ride_with_rofix/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@ride.with.rofix" target="_blank" rel="noopener">TikTok</a>
+  </footer>
+</main>
+
+<a class="fab" href="https://wa.me/212620157722" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.200 3 16 3zm0 23.700c-2 0-3.900-.6-5.600-1.600l-.4-.2-4 1 1.100-3.900-.3-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200s0-.5.100-.7l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300.7.300 1.200.5 1.600.6.700.2 1.300.2 1.800.1.500-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+/* ============ CONFIG — modifiez ici voitures, prix, lieux ============ */
+const C = {
+  wa: '212620157722',
+  map: 'https://www.google.com/maps/place/Ride+with+rofix/@33.5976278,-7.6213002,12z/data=!4m10!1m2!2m1!1z2YPYsdin2KEg2KfZhNiz2YrYp9ix2KfYqg!3m6!1s0xda7cbd6f128fcff:0xc8aa158436c786ae!8m2!3d33.5999207!4d-7.4751186!15sChnZg9ix2KfYoSDYp9mE2LPZitin2LHYp9iqkgERY2FyX3JlbnRhbF9hZ2VuY3ngAQA!16s%2Fg%2F11np_ch4n7',
+  rules: { minAge: 21, years: 2 },
+  locs: [
+    { id:'cmn', fr:'Casablanca', en:'Casablanca', ar:'الدار البيضاء' },
+    { id:'ap', fr:'Aéroport Mohammed V', en:'Mohammed V Airport', ar:'مطار محمد الخامس' },
+    { id:'ma', fr:'Autre ville au Maroc (livraison)', en:'Other city in Morocco (delivery)', ar:'مدينة أخرى بالمغرب (توصيل)' }
+  ],
+  // ⚠ prix indicatifs (DH/jour) à confirmer. À ajouter quand vous avez les photos : VW Touareg.
+  cars: [
+    { id:'tucson', name:'Hyundai Tucson', price:650, seats:5, gb:'auto', fuel:'diesel', img:'images/tucson.png' },
+    { id:'i10', name:'Hyundai Grand i10 Sedan', price:250, seats:5, gb:'manual', fuel:'petrol', img:'images/grand-i10.png' },
+    { id:'clio5', name:'Renault Clio 5', price:300, seats:5, gb:'manual', fuel:'diesel', img:'images/clio.png' },
+    { id:'creta', name:'Hyundai Creta', price:500, seats:5, gb:'auto', fuel:'petrol', img:'images/creta.png' },
+    { id:'troc', name:'Volkswagen T-Roc', price:600, seats:5, gb:'auto', fuel:'petrol', img:'images/troc.png' }
+  ]
+};
+const T = {
+ fr:{ nav_fleet:'Voitures', nav_why:'Nos atouts', nav_book:'Réserver', nav_faq:'Infos & FAQ', nav_loc:'Contact',
+  eyebrow:'Luxury Car Rental', sub:'Large choix de véhicules, livraison partout au Maroc, confort et meilleurs prix. Réservation sur WhatsApp.',
+  cta1:'Voir les voitures', cta2:'Réserver', b1:'Large choix de véhicules', b2:'Livraison partout au Maroc', b3:'Confort & meilleurs prix', b4:'Réservation WhatsApp',
+  fleet_t:'Notre flotte', fleet_p:'Prix en dirhams par jour, climatisation incluse.', per_day:'/ jour', manual:'Manuelle', auto:'Automatique', petrol:'Essence', diesel:'Diesel', seats:'{n} places', ac:'Clim', book:'Réserver cette voiture',
+  gb:'Boîte', fuel:'Carburant', seat:'Places', clim:'Climatisation', yes:'Oui',
+  why_t:'Pourquoi Ride with Rofix',
+  perks:[['Large choix de véhicules','Des voitures variées pour chaque trajet et chaque budget.'],['Livraison partout au Maroc','Nous livrons la voiture dans la ville de votre choix.'],['Confort & meilleurs prix','Des véhicules confortables à des tarifs compétitifs.'],['Réservation WhatsApp','Un seul message suffit pour réserver votre voiture.']],
+  form_t:'Réservez votre voiture', s1:'Voiture', s2:'Dates & lieu', s3:'Vos infos', pickup:'Lieu de prise en charge', from:'Date de départ', to:'Date de retour', name:'Nom complet', phone:'WhatsApp / Téléphone', car:'Voiture', days:'Durée', days_n:'{n} jour(s)', total:'Total estimé',
+  next:'Suivant', back:'Retour', send:'Réserver via WhatsApp', err1:'Choisissez une voiture.', err2:'Choisissez une date de retour après la date de départ.', err3:'Indiquez votre nom et votre numéro.',
+  note:'Estimation. Le prix final et les frais de livraison éventuels sont confirmés sur WhatsApp.',
+  terms_t:'Conditions', dep:'selon le véhicule', t1:'<b>Âge minimum :</b> {min} ans.', t2:'<b>Permis :</b> valide depuis {y} ans minimum + CIN ou passeport.', t3:'<b>Caution :</b> {dep}, restituée au retour.', t4:'<b>Livraison :</b> partout au Maroc, sur demande.',
+  q:[['Comment réserver ?','Choisissez une voiture, suivez les 3 étapes et envoyez votre demande sur WhatsApp.'],['Quels documents faut-il ?','Un permis valide et une pièce d’identité ou un passeport.'],['Livrez-vous hors de Casablanca ?','Oui, partout au Maroc. Indiquez la ville dans votre demande.'],['Puis-je annuler ?','Prévenez-nous au plus tôt sur WhatsApp.']],
+  loc_t:'Nous contacter', loc_p:'Casablanca, Maroc. Livraison partout au Maroc.', map:'Voir sur Google Maps', footer:'Location de voitures de luxe — Maroc',
+  w_head:'Demande de réservation', w_car:'Voiture', w_pick:'Lieu', w_dates:'Dates', w_days:'Durée', w_total:'Total estimé', w_client:'Client', w_tel:'Tél' },
+ en:{ nav_fleet:'Cars', nav_why:'Why us', nav_book:'Book', nav_faq:'Info & FAQ', nav_loc:'Contact',
+  eyebrow:'Luxury Car Rental', sub:'Wide choice of vehicles, delivery anywhere in Morocco, comfort and the best prices. Booking on WhatsApp.',
+  cta1:'See the cars', cta2:'Book', b1:'Wide choice of vehicles', b2:'Delivery anywhere in Morocco', b3:'Comfort & best prices', b4:'WhatsApp booking',
+  fleet_t:'Our fleet', fleet_p:'Prices in dirhams per day, air conditioning included.', per_day:'/ day', manual:'Manual', auto:'Automatic', petrol:'Petrol', diesel:'Diesel', seats:'{n} seats', ac:'A/C', book:'Book this car',
+  gb:'Gearbox', fuel:'Fuel', seat:'Seats', clim:'Air conditioning', yes:'Yes',
+  why_t:'Why Ride with Rofix',
+  perks:[['Wide choice of vehicles','Varied cars for every trip and every budget.'],['Delivery anywhere in Morocco','We deliver the car to the city of your choice.'],['Comfort & best prices','Comfortable vehicles at competitive rates.'],['WhatsApp booking','One message is enough to book your car.']],
+  form_t:'Book your car', s1:'Car', s2:'Dates & place', s3:'Your details', pickup:'Pickup location', from:'Start date', to:'Return date', name:'Full name', phone:'WhatsApp / Phone', car:'Car', days:'Duration', days_n:'{n} day(s)', total:'Estimated total',
+  next:'Next', back:'Back', send:'Book via WhatsApp', err1:'Please choose a car.', err2:'Pick a return date after the start date.', err3:'Please enter your name and number.',
+  note:'Estimate. The final price and any delivery fee are confirmed on WhatsApp.',
+  terms_t:'Terms', dep:'depends on the vehicle', t1:'<b>Minimum age:</b> {min} years.', t2:'<b>Licence:</b> valid for at least {y} years + ID or passport.', t3:'<b>Deposit:</b> {dep}, refunded on return.', t4:'<b>Delivery:</b> anywhere in Morocco, on request.',
+  q:[['How do I book?','Choose a car, follow the 3 steps and send your request on WhatsApp.'],['Which documents do I need?','A valid licence and an ID card or passport.'],['Do you deliver outside Casablanca?','Yes, anywhere in Morocco. Mention the city in your request.'],['Can I cancel?','Tell us as early as possible on WhatsApp.']],
+  loc_t:'Contact us', loc_p:'Casablanca, Morocco. Delivery anywhere in Morocco.', map:'View on Google Maps', footer:'Luxury car rental — Morocco',
+  w_head:'Booking request', w_car:'Car', w_pick:'Pickup', w_dates:'Dates', w_days:'Duration', w_total:'Estimated total', w_client:'Client', w_tel:'Tel' },
+ ar:{ nav_fleet:'السيارات', nav_why:'مميزاتنا', nav_book:'احجز', nav_faq:'معلومات وأسئلة', nav_loc:'اتصل بنا',
+  eyebrow:'Luxury Car Rental', sub:'تشكيلة واسعة من السيارات، توصيل إلى كل مدن المغرب، راحة وأفضل الأسعار. الحجز عبر واتساب.',
+  cta1:'شاهد السيارات', cta2:'احجز', b1:'تشكيلة واسعة من السيارات', b2:'التوصيل إلى كل مدن المغرب', b3:'راحة وأفضل الأسعار', b4:'الحجز عبر واتساب',
+  fleet_t:'أسطولنا', fleet_p:'الأسعار بالدرهم في اليوم، مع التكييف.', per_day:'/ اليوم', manual:'عادي', auto:'أوتوماتيك', petrol:'بنزين', diesel:'ديزل', seats:'{n} مقاعد', ac:'مكيف', book:'احجز هذه السيارة',
+  gb:'ناقل الحركة', fuel:'الوقود', seat:'المقاعد', clim:'التكييف', yes:'نعم',
+  why_t:'لماذا Ride with Rofix',
+  perks:[['تشكيلة واسعة من السيارات','سيارات متنوعة تناسب كل رحلة وكل ميزانية.'],['التوصيل إلى كل مدن المغرب','نوصل السيارة إلى المدينة التي تريدها.'],['راحة وأفضل الأسعار','سيارات مريحة بأسعار تنافسية.'],['الحجز عبر واتساب','رسالة واحدة تكفي لحجز سيارتك.']],
+  form_t:'احجز سيارتك', s1:'السيارة', s2:'التواريخ والمكان', s3:'معلوماتك', pickup:'مكان الاستلام', from:'تاريخ البداية', to:'تاريخ الإرجاع', name:'الاسم الكامل', phone:'واتساب / الهاتف', car:'السيارة', days:'المدة', days_n:'{n} يوم', total:'المجموع التقريبي',
+  next:'التالي', back:'رجوع', send:'احجز عبر واتساب', err1:'اختر سيارة أولاً.', err2:'اختر تاريخ إرجاع بعد تاريخ البداية.', err3:'أدخل اسمك ورقم هاتفك.',
+  note:'تقدير تقريبي. السعر النهائي ورسوم التوصيل (إن وُجدت) يتم تأكيدها عبر واتساب.',
+  terms_t:'الشروط', dep:'حسب السيارة', t1:'<b>السن الأدنى:</b> {min} سنة.', t2:'<b>رخصة السياقة:</b> سارية منذ {y} سنوات على الأقل + البطاقة الوطنية أو جواز السفر.', t3:'<b>الضمان:</b> {dep}، يُسترجع عند الإرجاع.', t4:'<b>التوصيل:</b> إلى كل مدن المغرب عند الطلب.',
+  q:[['كيف أحجز؟','اختر سيارة، أتمم الخطوات الثلاث وأرسل طلبك عبر واتساب.'],['ما الوثائق المطلوبة؟','رخصة سياقة سارية وبطاقة وطنية أو جواز سفر.'],['هل توصلون خارج الدار البيضاء؟','نعم، إلى كل مدن المغرب. حدد المدينة في طلبك.'],['هل يمكنني الإلغاء؟','أخبرنا في أقرب وقت عبر واتساب.']],
+  loc_t:'اتصل بنا', loc_p:'الدار البيضاء، المغرب. التوصيل إلى كل مدن المغرب.', map:'عرض على خرائط جوجل', footer:'كراء السيارات الفاخرة — المغرب',
+  w_head:'طلب حجز', w_car:'السيارة', w_pick:'المكان', w_dates:'التواريخ', w_days:'المدة', w_total:'المجموع التقريبي', w_client:'الزبون', w_tel:'الهاتف' }
+};
+
+/* ============ LOGIC ============ */
+const $ = s => document.querySelector(s);
+let lang = 'fr', step = 1;
+const t = (k, p = {}) => String(T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => p[x] ?? '');
+const money = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US') + (lang === 'fr' ? ' DH' : lang === 'ar' ? ' درهم' : ' MAD');
+const carOf = id => C.cars.find(c => c.id === id);
+const sel = () => { const r = document.querySelector('input[name=car]:checked'); return r ? carOf(r.value) : null; };
+const nDays = () => { const a = new Date($('#from').value), b = new Date($('#to').value); return isNaN(a) || isNaN(b) ? 0 : Math.round((b - a) / 864e5); };
+
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $('#lang').innerHTML = ['fr', 'en', 'ar'].map(l => `<button type="button" data-l="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
+  $('#perks').innerHTML = T[lang].perks.map((p, i) => `<div class="perk rv"><i>0${i + 1}</i><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+  $('#terms').innerHTML = [1, 2, 3, 4].map(i => `<li>${t('t' + i, { min: C.rules.minAge, y: C.rules.years, dep: t('dep') })}</li>`).join('');
+  $('#faqList').innerHTML = T[lang].q.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+  $('#steps').innerHTML = [1, 2, 3].map(i => `<li data-i="${i}">${i}. ${t('s' + i)}</li>`).join('');
+  const kl = $('#loc').value, kc = sel() && sel().id;
+  $('#loc').innerHTML = C.locs.map(l => `<option value="${l.id}">${l[lang]}</option>`).join(''); if (kl) $('#loc').value = kl;
+  $('#opts').innerHTML = C.cars.map(c => `<label class="opt"><input type="radio" name="car" value="${c.id}" ${c.id === kc ? 'checked' : ''}><img src="${c.img}" alt=""><span>${c.name}</span><b>${money(c.price)}</b></label>`).join('');
+  $('#track').innerHTML = C.cars.map(c => `
+    <article class="slide"><img src="${c.img}" alt="${c.name}" loading="lazy"><h3>${c.name}</h3>
+      <dl><div><dt>${t('gb')}</dt><dd>${t(c.gb)}</dd></div><div><dt>${t('fuel')}</dt><dd>${t(c.fuel)}</dd></div><div><dt>${t('seat')}</dt><dd>${c.seats}</dd></div><div><dt>${t('clim')}</dt><dd>${t('yes')}</dd></div></dl>
+      <div class="price"><strong>${money(c.price)}</strong><small>${t('per_day')}</small></div>
+      <button class="btn" type="button" data-book="${c.id}">${t('book')}</button></article>`).join('');
+  show(step); observe();
+}
+function show(n) {
+  step = n;
+  document.querySelectorAll('[data-s]').forEach(el => el.hidden = +el.dataset.s !== n);
+  document.querySelectorAll('#steps li').forEach(li => li.classList.toggle('on', +li.dataset.i <= n));
+  $('#back').hidden = n === 1; $('#nextBtn').hidden = n === 3; $('#send').hidden = n !== 3; $('#err').hidden = true;
+  if (n === 3) calc();
+}
+function calc() {
+  const n = nDays(), c = sel();
+  $('#sCar').textContent = c ? c.name : '—'; $('#sDays').textContent = n > 0 ? t('days_n', { n }) : '—';
+  $('#sTotal').textContent = c && n > 0 ? money(c.price * n) : '—';
+}
+function fail(k) { $('#err').textContent = t(k); $('#err').hidden = false; }
+function next() {
+  if (step === 1 && !sel()) return fail('err1');
+  if (step === 2 && nDays() <= 0) return fail('err2');
+  show(step + 1);
+}
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-l]'), b = e.target.closest('[data-book]');
+  if (l) { lang = l.dataset.l; applyLang(); }
+  if (b) { const r = document.querySelector(`input[name=car][value="${b.dataset.book}"]`); if (r) r.checked = true; show(2); $('#book').scrollIntoView(); }
+});
+$('#nextBtn').onclick = next; $('#back').onclick = () => show(step - 1);
+$('#wiz').addEventListener('change', e => { if (e.target.id === 'from') $('#to').min = $('#from').value; $('#err').hidden = true; if (step === 3) calc(); });
+$('#wiz').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = sel(), n = nDays(), name = $('#name').value.trim(), tel = $('#phone').value.trim();
+  if (!c) return show(1), fail('err1');
+  if (n <= 0) return show(2), fail('err2');
+  if (!name || !tel) return fail('err3');
+  const loc = C.locs.find(l => l.id === $('#loc').value), d = v => new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR');
+  const msg = [`*RIDE WITH ROFIX* — ${t('w_head')}`, '', `${t('w_car')}: ${c.name}`, `${t('w_pick')}: ${loc[lang]}`, `${t('w_dates')}: ${d($('#from').value)} → ${d($('#to').value)}`,
+    `${t('w_days')}: ${t('days_n', { n })}`, `${t('w_total')}: ${money(c.price * n)}`, '', `${t('w_client')}: ${name}`, `${t('w_tel')}: ${tel}`].join('\n');
+  window.open(`https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+// carousel arrows (RTL-aware)
+const scrollTrack = dir => { const tr = $('#track'); tr.scrollBy({ left: dir * (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? -1 : 1) * tr.clientWidth * .8, behavior: 'smooth' }); };
+$('#prev').onclick = () => scrollTrack(-1); $('#next').onclick = () => scrollTrack(1);
+let io;
+function observe() {
+  io = io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+}
+$('#mapBtn').href = C.map;
+const today = new Date().toISOString().split('T')[0]; $('#from').min = today; $('#to').min = today;
+applyLang();
+</script>
+</body>
+</html>
